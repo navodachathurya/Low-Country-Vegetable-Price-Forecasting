@@ -16,3 +16,15 @@ def load_prices(path):
     w = d.pivot(index="period", columns="product", values="average_price_lkr")
     w = w.reindex(range(w.index.min(), w.index.max() + 1))
     return w.loc[:w.last_valid_index()]
+
+def make_features(w):
+    """Features for every (period, product). Uses only past and current prices."""
+    f = w.ffill()
+    parts = {"price": f, "lag_1": f.shift(1), "lag_2": f.shift(2), "lag_4": f.shift(4),
+             "roll_4": f.shift(1).rolling(4, min_periods=1).mean()}
+    X = pd.concat({k: v.stack() for k, v in parts.items()}, axis=1).reset_index()
+    X.columns = ["period", "product"] + list(parts)
+    _, X["month_number"], X["week_number"] = split_period(X.period)
+    X["change_1"] = X.price / X.lag_1 - 1
+    X["vs_roll"] = X.price / X.roll_4 - 1
+    return X
