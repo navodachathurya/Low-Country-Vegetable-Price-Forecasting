@@ -32,7 +32,7 @@ CSS = """<style>
 .stApp h1,.stApp h2,.stApp h3,.masthead .title { font-family:'Source Serif 4','Source Serif Pro',Georgia,serif; color:#0d3b2a; }
 .stApp h2 { font-size:1.7rem; border-bottom:1px solid #d9ded5; padding-bottom:8px; }
 .stApp h3 { font-size:1.25rem; }
-.masthead { text-align:center; background:white; border:1px solid #d9ded5; border-top:6px solid #14583c; border-radius:6px; padding:26px 20px 20px; }
+.masthead { text-align:center; margin:0 0 20px; background:white; border:1px solid #d9ded5; border-top:6px solid #14583c; border-radius:6px; padding:26px 20px 20px; }
 .masthead .title { font-size:clamp(26px,4vw,38px); font-weight:700; line-height:1.2; }
 .masthead p { margin:8px 0 0; color:#5d6b62; }
 .masthead .course { margin-top:10px; font-size:13px; color:#8a6d1d; }
@@ -50,6 +50,25 @@ CSS = """<style>
 .weekly table { width:100%; font-size:14px; }
 [data-testid="stPlotlyChart"] { background:white; border:1px solid #d9ded5; border-radius:6px; overflow:hidden; }
 .foot { text-align:center; font-size:12px; color:#7b877f; border-top:1px solid #d9ded5; margin-top:28px; padding-top:12px; }
+.stApp { background:linear-gradient(135deg,#f3f9ef,#e8f5ed 55%,#f7fbf4); }
+.stApp h1,.stApp h2,.stApp h3 { font-family:Inter,'Segoe UI',Arial,sans-serif; color:#073d2a; }
+.masthead { border:0; border-radius:20px; background:linear-gradient(135deg,#0c6a43,#063a2b); box-shadow:0 14px 34px #174d3025; }
+.masthead .title { font-family:Inter,'Segoe UI',Arial,sans-serif; color:white; }
+.masthead p { color:#d9f3df; }
+.masthead .course { color:#b8e36b; }
+.hero { display:flex; flex-wrap:wrap; gap:24px; align-items:center; margin:8px 0 18px; }
+.hero>div { flex:1 1 300px; }
+.hero .headline { font-size:clamp(32px,5vw,52px); line-height:1.05; font-weight:800; letter-spacing:-2px; color:#073d2a; margin-bottom:14px; }
+.hero .art { border-radius:25px; padding:28px; color:white; font-size:13px; background:radial-gradient(circle at 70% 20%,#c9ed9d 0 10%,transparent 11%),linear-gradient(135deg,#0c6a43,#063a2b); }
+.art .big { font-size:54px; }
+[role="tab"][aria-selected="true"] { color:white; background:#126b45; }
+.st-key-panel { border-radius:24px; padding:26px; box-shadow:0 14px 40px #123c2514; }
+.stButton button { border:0; border-radius:13px; padding:13px; background:linear-gradient(100deg,#14774c,#0b5037); }
+.result { border:0; border-radius:20px; color:white; background:linear-gradient(130deg,#083f2d,#126b45); }
+.result .price { font-family:inherit; color:white; }
+.result .stat { background:#ffffff17; border-color:#ffffff25; color:#d5eee0; }
+.result .stat b { font-family:inherit; color:white; }
+.card { border-top:4px solid #65a934; border-radius:14px; }
 </style>"""
 
 
@@ -82,7 +101,9 @@ def label(p):
 
 
 def predict_page():
-    st.header("Price forecast")
+    html('<div class="hero"><div><div class="headline">Know the trend.<br><span style="color:#65a934">Plan ahead.</span></div>'
+         'Estimated future retail prices for 15 Sri Lankan low-country vegetables, powered by CatBoost.</div>'
+         '<div class="art"><div class="big">🥬 🥒 🍆</div>WEEKLY PRICE INTELLIGENCE<br>Historical patterns, recursive forecasts</div></div>')
     with st.container(key="panel", border=True):
         forecast_form()
 
@@ -165,7 +186,7 @@ def evaluation_page():
 html(CSS)
 html('<div class="masthead"><div class="title">Sri Lankan Low-Country Vegetable Price Forecasting</div>'
      '<p>Weekly retail price prediction using CatBoost regression</p>'
-     '<div class="course">CM4371 Machine Learning &amp; Pattern Recognition, University of Moratuwa</div></div>')
+     '</div>')
 pages = {"Predict": predict_page, "Dataset": dataset_page, "Models": models_page, "Evaluation": evaluation_page}
 for tab, page in zip(st.tabs(list(pages)), pages.values()):
     with tab:
