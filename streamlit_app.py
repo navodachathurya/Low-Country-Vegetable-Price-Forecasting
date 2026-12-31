@@ -26,32 +26,30 @@ last = int(bundle["history"].index[-1])
 
 
 CSS = """<style>
-.stApp { background:linear-gradient(135deg,#f3f9ef,#e8f5ed 55%,#f7fbf4); font-family:Inter,'Segoe UI',Arial,sans-serif; color:#18352a; }
+.stApp { background:#fafaf7; color:#1f2a24; }
 [data-testid="stHeader"] { background:transparent; }
-.block-container { max-width:1050px; padding-top:3rem; }
-[data-testid="stSidebar"] { background:#e8f3e9; border-right:1px solid #dce9df; }
-.stApp h1,.stApp h2,.stApp h3 { color:#073d2a; letter-spacing:-.5px; }
-.brand { display:flex; align-items:center; gap:12px; font-weight:800; color:#073d2a; }
-.logo { min-width:44px; height:44px; display:grid; place-items:center; border-radius:14px; color:white; font-size:23px; background:linear-gradient(145deg,#178653,#06462f); }
-.hero { display:flex; flex-wrap:wrap; gap:24px; align-items:center; margin-bottom:18px; }
-.hero>div { flex:1 1 300px; }
-.hero .title { font-size:clamp(32px,5vw,54px); line-height:1.05; font-weight:800; letter-spacing:-2px; color:#073d2a; margin-bottom:14px; }
-.hero .art { border-radius:25px; padding:28px; color:white; font-size:13px; background:radial-gradient(circle at 70% 20%,#c9ed9d 0 10%,transparent 11%),linear-gradient(135deg,#0c6a43,#063a2b); }
-.art .big { font-size:54px; }
-.st-key-panel { background:#ffffffed; border-radius:24px; padding:27px; box-shadow:0 14px 40px #123c2510; }
-[data-baseweb="select"]>div { border-radius:12px; background:#fbfefb; border-color:#dce9df; }
-.stButton button { width:100%; border:0; border-radius:13px; padding:13px; color:white; background:linear-gradient(100deg,#14774c,#0b5037); }
-.result { margin-top:12px; padding:24px; border-radius:20px; background:linear-gradient(130deg,#083f2d,#126b45); color:white; }
-.result .price { font-size:clamp(34px,5vw,48px); font-weight:850; margin:6px 0; }
-.stats { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
-.stat { background:#ffffff17; border:1px solid #ffffff25; border-radius:12px; padding:10px 13px; font-size:12px; }
-.stat b { display:block; font-size:15px; }
-.weekly { margin-top:15px; max-height:250px; overflow:auto; }
-.weekly table { width:100%; font-size:13px; }
-.cards { display:flex; flex-wrap:wrap; gap:14px; margin:10px 0 18px; }
-.card { flex:1 1 150px; background:white; border:1px solid #dce9df; border-radius:16px; padding:14px; }
-.card b { display:block; font-size:28px; color:#073d2a; }
-[data-testid="stPlotlyChart"] { background:white; border:1px solid #dce9df; border-radius:16px; overflow:hidden; }
+.block-container { max-width:1040px; padding-top:2.5rem; }
+.stApp h1,.stApp h2,.stApp h3,.masthead .title { font-family:'Source Serif 4','Source Serif Pro',Georgia,serif; color:#0d3b2a; }
+.stApp h2 { font-size:1.7rem; border-bottom:1px solid #d9ded5; padding-bottom:8px; }
+.stApp h3 { font-size:1.25rem; }
+.masthead { text-align:center; background:white; border:1px solid #d9ded5; border-top:6px solid #14583c; border-radius:6px; padding:26px 20px 20px; }
+.masthead .title { font-size:clamp(26px,4vw,38px); font-weight:700; line-height:1.2; }
+.masthead p { margin:8px 0 0; color:#5d6b62; }
+.masthead .course { margin-top:10px; font-size:13px; color:#8a6d1d; }
+[role="tablist"] { justify-content:center; gap:6px; border-bottom:2px solid #d9ded5; }
+[role="tab"] { padding:8px 22px; }
+[role="tab"][aria-selected="true"] { color:#14583c; background:#eaf1ea; font-weight:700; border-radius:6px 6px 0 0; }
+.st-key-panel { background:white; }
+.stButton button { width:100%; border-radius:6px; background:#14583c; border-color:#14583c; color:white; font-weight:700; }
+.result { margin-top:14px; padding:22px; background:white; border:1px solid #d9ded5; border-left:6px solid #14583c; border-radius:6px; }
+.result .price { font-family:Georgia,serif; font-size:2.6rem; font-weight:700; color:#14583c; }
+.stats,.cards { display:flex; flex-wrap:wrap; gap:12px; margin:12px 0 18px; }
+.stat,.card { flex:1 1 150px; background:white; border:1px solid #d9ded5; border-radius:6px; padding:12px 14px; font-size:13px; color:#5d6b62; }
+.stat b,.card b { display:block; font-family:Georgia,serif; font-size:24px; color:#0d3b2a; }
+.weekly { max-height:260px; overflow:auto; }
+.weekly table { width:100%; font-size:14px; }
+[data-testid="stPlotlyChart"] { background:white; border:1px solid #d9ded5; border-radius:6px; overflow:hidden; }
+.foot { text-align:center; font-size:12px; color:#7b877f; border-top:1px solid #d9ded5; margin-top:28px; padding-top:12px; }
 </style>"""
 
 
@@ -84,23 +82,22 @@ def label(p):
 
 
 def predict_page():
-    html('<div class="hero"><div><div class="title">Know the trend.<br><span style="color:#65a934">Plan ahead.</span></div>'
-         'Estimated future retail prices for 15 Sri Lankan low-country vegetables, powered by CatBoost.</div>'
-         '<div class="art"><div class="big">🥬 🥒 🍆</div>WEEKLY PRICE INTELLIGENCE<br>Historical patterns, recursive forecasts</div></div>')
-    with st.container(key="panel"):
+    st.header("Price forecast")
+    with st.container(key="panel", border=True):
         forecast_form()
 
 
 def forecast_form():
-    st.subheader("Generate a Sri Lankan vegetable price forecast")
-    veg = st.selectbox("Vegetable", list(future.columns))
-    kind = st.selectbox("Forecast type", ["Specific week", "Monthly average", "Annual average"])
-    year = st.selectbox("Year", [2027, 2026])
+    c1, c2, c3 = st.columns(3)
+    veg = c1.selectbox("Vegetable", list(future.columns))
+    kind = c2.selectbox("Forecast type", ["Specific week", "Monthly average", "Annual average"])
+    year = c3.selectbox("Year", [2027, 2026])
     month, week = 1, 1
+    c4, c5, _ = st.columns(3)
     if kind != "Annual average":
-        month = MONTHS.index(st.selectbox("Month", MONTHS)) + 1
+        month = MONTHS.index(c4.selectbox("Month", MONTHS)) + 1
     if kind == "Specific week":
-        week = st.selectbox("Reporting week", [1, 2, 3, 4])
+        week = c5.selectbox("Reporting week", [1, 2, 3, 4])
     if not st.button("Predict vegetable price", type="primary"):
         return
     if kind == "Specific week":
@@ -123,7 +120,7 @@ def forecast_form():
 
 
 def dataset_page():
-    st.title("Dataset")
+    st.header("Dataset")
     st.subheader("Overview")
     st.write("Weekly average retail prices of 15 Sri Lankan low-country vegetables, January 2020 to "
              "November 2026, collected from weekly price publications of the Department of Census and "
@@ -138,7 +135,7 @@ def dataset_page():
 
 
 def models_page():
-    st.title("Models")
+    st.header("Models")
     st.subheader("Approach")
     st.write("CatBoost is the main model and Linear Regression is the baseline. Both predict the change "
              "from this week to next week. 'Same price' is a no-change reference.")
@@ -151,7 +148,7 @@ def models_page():
 
 
 def evaluation_page():
-    st.title("Evaluation")
+    st.header("Evaluation")
     st.write("2026 test set, one week ahead.")
     st.dataframe(pd.DataFrame(r["metrics"]).round(3))
     chart("compare")
@@ -166,11 +163,11 @@ def evaluation_page():
 
 
 html(CSS)
+html('<div class="masthead"><div class="title">Sri Lankan Low-Country Vegetable Price Forecasting</div>'
+     '<p>Weekly retail price prediction using CatBoost regression</p>'
+     '<div class="course">CM4371 Machine Learning &amp; Pattern Recognition, University of Moratuwa</div></div>')
 pages = {"Predict": predict_page, "Dataset": dataset_page, "Models": models_page, "Evaluation": evaluation_page}
-with st.sidebar:
-    html('<div class="brand"><div class="logo">↗</div>Sri Lankan Veg Prices</div>')
-    choice = st.radio("Page", list(pages), label_visibility="collapsed")
-    st.divider()
-    st.write(f"**About the data**  \n{r['vegetables']} vegetables  \nJanuary 2020 to November 2026  \nSource: DCS Sri Lanka")
-    st.markdown(f"[Dataset on Kaggle]({KAGGLE})")
-pages[choice]()
+for tab, page in zip(st.tabs(list(pages)), pages.values()):
+    with tab:
+        page()
+html('<div class="foot">Data source: Department of Census and Statistics, Sri Lanka. Estimates are not official market prices.</div>')
