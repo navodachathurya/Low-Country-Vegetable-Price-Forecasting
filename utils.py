@@ -4,7 +4,6 @@ import pandas as pd
 FEATURES = ["product", "month_number", "week_number", "price", "lag_1", "lag_2",
             "lag_4", "roll_4", "change_1", "vs_roll"]
 
-
 def period_id(year, month, week):
     """The data has 4 weeks per month, so 48 weeks per year."""
     return year * 48 + (month - 1) * 4 + (week - 1)
@@ -32,3 +31,12 @@ def make_features(w):
     X["change_1"] = X.price / X.lag_1 - 1
     X["vs_roll"] = X.price / X.roll_4 - 1
     return X
+
+def forecast(model, history, end_period):
+    """Predict one week, add it to the history, repeat until end_period."""
+    h = history.ffill()
+    for p in range(h.index[-1] + 1, end_period + 1):
+        X = make_features(h.tail(6))
+        X = X[X.period == p - 1].set_index("product").loc[h.columns].reset_index()
+        h.loc[p] = X.price.values * np.exp(model.predict(X[FEATURES]))
+    return h.loc[history.index[-1] + 1:]
