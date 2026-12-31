@@ -1,6 +1,10 @@
 import numpy as np
 import pandas as pd
 
+FEATURES = ["product", "month_number", "week_number", "price", "lag_1", "lag_2",
+            "lag_4", "roll_4", "change_1", "vs_roll"]
+
+
 def period_id(year, month, week):
     """The data has 4 weeks per month, so 48 weeks per year."""
     return year * 48 + (month - 1) * 4 + (week - 1)
